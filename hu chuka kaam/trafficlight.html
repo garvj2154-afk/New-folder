@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light</title>
+    <link rel="stylesheet" href="./trafficlight.css">
+</head>
+<body>
+
+    <div class="traffic-light">
+        <div id="red" class="light"></div>
+        <div id="yellow" class="light"></div>
+        <div id="green" class="light"></div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="showRed()">Red</button>
+        <button onclick="showYellow()">Yellow</button>
+        <button onclick="showGreen()">Green</button>
+    </div>
+    <input type="number" id="timeInput" placeholder="Seconds" min="1">
+<button onclick="startAuto()">Start Auto</button>
+<button onclick="stopAuto()">Stop Auto</button>
+
+    <script src="./trafficlight.js"></script>
+</body>
+</html>

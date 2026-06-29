@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus — Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tech.css">
+</head>
+<body>
+
+  <!-- Nebula canvas -->
+  <canvas id="nebula"></canvas>
+
+  <!-- Mouse glow follower -->
+  <div id="cursor-glow"></div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- App shell -->
+  <div id="app">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+          <path d="M8 14.5L12 18.5L20 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop stop-color="#7c6fff"/>
+              <stop offset="1" stop-color="#4ecdc4"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Focus</span>
+      </div>
+
+      <nav class="categories" id="categories">
+        <p class="nav-label">Categories</p>
+        <button class="cat-btn active" data-cat="all">
+          <span class="cat-icon">🌐</span> All tasks
+          <span class="cat-count" id="count-all">0</span>
+        </button>
+        <button class="cat-btn" data-cat="work">
+          <span class="cat-icon">💼</span> Work
+          <span class="cat-count" id="count-work">0</span>
+        </button>
+        <button class="cat-btn" data-cat="personal">
+          <span class="cat-icon">🏠</span> Personal
+          <span class="cat-count" id="count-personal">0</span>
+        </button>
+        <button class="cat-btn" data-cat="health">
+          <span class="cat-icon">💚</span> Health
+          <span class="cat-count" id="count-health">0</span>
+        </button>
+        <button class="cat-btn" data-cat="creative">
+          <span class="cat-icon">✨</span> Creative
+          <span class="cat-count" id="count-creative">0</span>
+        </button>
+      </nav>
+
+      <!-- Progress ring -->
+      <div class="progress-block">
+        <svg class="ring" viewBox="0 0 80 80">
+          <circle class="ring-bg" cx="40" cy="40" r="32"/>
+          <circle class="ring-fill" id="ring-fill" cx="40" cy="40" r="32"
+            stroke-dasharray="201" stroke-dashoffset="201"/>
+        </svg>
+        <div class="ring-text">
+          <span id="ring-pct">0%</span>
+          <small>done</small>
+        </div>
+      </div>
+
+      <div class="shortcuts">
+        <p class="nav-label">Shortcuts</p>
+        <div class="shortcut-row"><kbd>N</kbd> New task</div>
+        <div class="shortcut-row"><kbd>⌘K</kbd> Focus input</div>
+        <div class="shortcut-row"><kbd>Del</kbd> Remove done</div>
+      </div>
+    </aside>
+
+    <!-- Main panel -->
+    <main id="main">
+
+      <!-- Top bar -->
+      <header id="topbar">
+        <div class="topbar-left">
+          <h1 id="view-title">All tasks</h1>
+          <p id="view-subtitle"></p>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="sort-btn" title="Sort tasks">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="search-wrap">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <input id="search" type="text" placeholder="Search…">
+          </div>
+        </div>
+      </header>
+
+      <!-- Filter pills -->
+      <div class="filter-strip">
+        <button class="pill active" data-filter="all">All</button>
+        <button class="pill" data-filter="active">Active</button>
+        <button class="pill" data-filter="done">Completed</button>
+        <div class="pill-spacer"></div>
+        <button class="ghost-btn" id="clear-done">Clear completed</button>
+      </div>
+
+      <!-- Task list -->
+      <ul id="task-list"></ul>
+
+      <!-- Add task bar -->
+      <div id="add-bar">
+        <div class="add-inner">
+          <div class="add-icon">+</div>
+          <input id="task-input" type="text" placeholder="Add a task… (press N to start)" maxlength="140">
+          <div class="add-meta">
+            <select id="cat-select">
+              <option value="work">💼 Work</option>
+              <option value="personal">🏠 Personal</option>
+              <option value="health">💚 Health</option>
+              <option value="creative">✨ Creative</option>
+            </select>
+            <select id="priority-select">
+              <option value="low">Low</option>
+              <option value="med">Med</option>
+              <option value="high">High</option>
+            </select>
+            <button id="add-btn">Add</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="tech.js"></script>
+</body>
+</html>

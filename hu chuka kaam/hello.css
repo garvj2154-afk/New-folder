@@ -1,0 +1,24 @@
+body{
+    text-align: center;
+    background-image: linear-gradient(red,pink);
+    height: 100vh;
+    color: white;
+
+}
+
+.btn{
+    background-image: linear-gradient(skyblue,magenta);
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+
+}
+.btn:hover{
+        transform: scale(1.05);
+        transition-duration: 5s;
+        background-image:linear-gradient(magenta,skyblue);
+}

@@ -1,0 +1,50 @@
+.Bheem {
+    padding: 20px;
+    transition: 0.5s;
+}
+
+.k {
+    background: linear-gradient(135deg,
+            #667eea,
+            #764ba2,
+            #f093fb);
+    color: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.4);
+}
+
+.btn {
+    background: linear-gradient(135deg,
+            #5b6ee1,
+            #764ba2,
+            #f093fb);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    /* pill shape */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(118, 75, 162, 0.5);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+
+.btn {
+    background: linear-gradient(135deg, #5b6ee1, #764ba2, #f093fb);
+}
+
+.btn.active {
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+}
